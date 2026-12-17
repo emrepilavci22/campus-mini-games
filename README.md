@@ -1,40 +1,56 @@
-# Şile Hikâyeleri
+# Campus Mini Games
 
-Işık Üniversitesi Şile kampüsünün tarayıcıda oynanan açık dünya demosu.
-Harita OpenStreetMap verisinden, arazi (yükseklik) Mapzen Terrain Tiles karolarından üretilir; modeller CC0.
+An interactive 3D open-world browser game set on the **Işık University Şile Campus** (Istanbul, Turkey), featuring procedurally generated buildings and real-world terrain elevation.
 
-## Çalıştırma
+## Game Modes
 
+- **Taxi Mode:** Drive a BMW 320i G20 taxi, pick up students across campus and off-campus stops (Market, Dorms, Youth Camp), and earn fares, tips, and star ratings.
+- **Treasure Hunt:** Follow clue posters across campus, locate the Mysterious Student for the secret code, and unlock the treasure chest at Youth Camp.
+- **Parking Master:** Test your precision across 5 campus parking stages with tight bays, traffic cones, and alignment scoring.
+- **Drift Challenge:** Slide through closed-course campus Drift Zones with handbrake physics, tire smoke, live drift angles, and up to `x5` combos.
+
+## Features
+
+- **Character & Vehicle Customization:** Choose Female/Male character styles, outfit colors, and Taxi Yellow or Dark Navy BMW 320i G20 finishes.
+- **ESC Pause Menu:** Pause timers and physics anytime, switch modes, reset position, or toggle audio and graphics quality.
+- **Real Campus Data:** Built from OpenStreetMap geometry and Mapzen Terrain Tiles elevation data.
+
+## Controls
+
+| Key | Action |
+| --- | --- |
+| `W A S D` / `Arrows` | Walk / Drive |
+| `Mouse` | Camera (click screen to lock) |
+| `Shift` | Sprint / Sport Mode |
+| `Space` | Jump / Handbrake Drift |
+| `F` | Enter / Exit BMW 320i G20 |
+| `E` | Inspect nearby poster (Treasure Hunt) |
+| `M` | Full campus map |
+| `N` | Day / Night cycle |
+| `H` | Controls & coordinates |
+| `ESC` | Pause menu |
+
+## Tech Stack
+
+- **Vite**, **React 19**, **TypeScript**
+- **three.js**, **@react-three/fiber**, **@react-three/drei**, **zustand**
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
 ```
-npm run oyna        # geliştirme sunucusu + tarayıcıyı açar (http://localhost:5173)
-npm run build       # üretim derlemesi (dist/, göreli yollarla: her depo adında çalışır)
-npm run preview     # derlemeyi yerelde sunar
-npm run build:kampus  # ders sitesi için /kampus/ taban yoluyla derleme
+
+Open `http://localhost:5173` in your browser. To create a production build:
+
+```bash
+npm run build
 ```
 
+## Credits & Licenses
 
-## Veriyi yenileme
-
-```
-npm run osm         # Overpass'tan indir -> data/osm-raw.json
-npm run dunya       # src/veri/kampus.json üret, binalar.json'u güncelle (elle düzeltmeler korunur), sonra araziyi yeniden üret
-npm run arazi       # yalnızca arazi: data/terrarium-*.png + kampus.json + meydanlar.json -> src/veri/arazi.json
-npm run plan        # hata ayıklama planı: test-ciktilari/plan.png (yollar türüne göre renkli)
-npm run harita      # harita.png çiz
-```
-
-## Elle düzeltilecek dosyalar
-
-- `ayarlar.json`: nizamiye kapısının numarası (`harita.png` üzerindeki numara), başlangıç noktası, görev süresi.
-- `binalar.json`: binaların görünüşü. `gorunumler` ortak görünüşleri tutar (duvar ve çatı rengi, çatı biçimi, aks genişliği, kat kat cephe stili); her bina satırı `ad`, `etiket`, `kat` (yokuşun üst tarafından görünen), `gorunum`, `giris` (kenar no, konum, tabela), `kenarlar` (kenara özel cephe), `ayrinti` (kule, balkon, cam kutu, revak...) ve `taninma` (uzaktan neyle tanınır) ile bunları ezer. `renk` yalnızca harita ve radar rengidir. Kenar numaraları için: `node scripts/hata-ayiklama-harita.mjs <x0,z0,x1,z1> <ölçek> k <ad>`. Cephe stillerinin adları `src/dunya/cephe.ts` içindedir.
-- `meydanlar.json`: haritada olmayan kaplamalı meydanlar (fotoğraflardan); değiştirince `npm run arazi`.
-- `kendi-fotograflar/`: kendi çektiğiniz `nizamiye.jpg`, `lmf.jpg`, `dmf.jpg`, `amf.jpg`, `dk.jpg`, `sfl.jpg`, `kafe.jpg`, `genel.jpg` (isteğe bağlı; oyunda polaroid kart olur; klasör yoksa kart da yoktur). `fotograflar/` yalnızca bakmak içindir, oyuna girmez.
-- `modeller/nizamiye.glb`: varsa kodla kurulan kapının yerine kullanılır (isteğe bağlı).
-
-## Genişletmek
-
-Görevler, penguenler, konuşan öğrenciler, afişler ve yeni binalar `src/icerik/` klasöründeki listelerdedir.
-Ayrıntılar `AGENTS.md` (ajan ve geliştirici için) ve `OKU-BENI.md` (öğrenci için) dosyalarında.
-`npm run build` göreli yollarla derler; `dist/` hangi klasörün altında açılırsa açılsın çalışır.
-
-Lisanslar: kod MIT (`LICENSE`), varlıklar ve veri `CREDITS.md`'de.
+- **Map Data:** © OpenStreetMap contributors (ODbL 1.0)
+- **Elevation:** Mapzen Terrain Tiles (AWS Open Data)
+- **Character Models:** Kenney *Mini Characters* (CC0 1.0)
+- **Code:** MIT License (see `LICENSE` and `CREDITS.md`)
