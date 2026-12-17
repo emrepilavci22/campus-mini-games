@@ -43,12 +43,12 @@ export function Park() {
     const boy = p.hedef.boy ?? 5.4;
     const s = Math.sin(p.hedef.yon), c = Math.cos(p.hedef.yon);
     const koniler: Nokta[] = [
-      [-en / 2 - 0.35, -boy / 2 - 0.35],
-      [en / 2 + 0.35, -boy / 2 - 0.35],
-      [-en / 2 - 0.35, 0],
-      [en / 2 + 0.35, 0],
-      [-en / 2 - 0.35, boy / 2 + 0.35],
-      [en / 2 + 0.35, boy / 2 + 0.35],
+      [-en / 2 - 0.55, -boy / 2 - 0.55],
+      [en / 2 + 0.55, -boy / 2 - 0.55],
+      [-en / 2 - 0.55, 0],
+      [en / 2 + 0.55, 0],
+      [-en / 2 - 0.55, boy / 2 + 0.55],
+      [en / 2 + 0.55, boy / 2 + 0.55],
     ].map(([lx, lz]) => [nokta[0] + c * lx + s * lz, nokta[1] - s * lx + c * lz]);
     return { ...p, nokta, en, boy, koniler };
   }), []);
@@ -100,7 +100,7 @@ export function Park() {
       let carpti = carpisma.coz(a.x, a.z, 1.15, tmp) || carpisma.icindeMi(a.x, a.z);
       if (!carpti) {
         for (const k of aktif.koniler) {
-          if (Math.hypot(a.x - k[0], a.z - k[1]) < 1.25) { carpti = true; break; }
+          if (Math.hypot(a.x - k[0], a.z - k[1]) < 1.05) { carpti = true; break; }
         }
       }
       if (carpti && Math.abs(a.hiz) > 0.6) {
