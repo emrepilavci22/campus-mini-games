@@ -28,7 +28,7 @@ export const parkGorevleri: ParkAsamasi[] = [
     id: 3,
     ad: 'Social Center Lot',
     ipucu: 'Align with the angled Social Center bay',
-    baslangic: { x: 230.0, z: 58.0, yon: Math.PI / 2 },
+    baslangic: { x: 208.0, z: 45.0, yon: Math.PI / 2 },
     hedef: { yer: { bina: 'SOSYAL MERKEZ' }, yon: Math.PI / 4, en: 2.9, boy: 5.4 },
   },
   {
